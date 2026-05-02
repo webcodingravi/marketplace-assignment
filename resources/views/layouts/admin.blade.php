@@ -25,12 +25,12 @@
     <div class="flex">
         <!-- Sidebar -->
 
-        <x-sidebar />
+        <x-backend.sidebar />
 
         <!-- Main Content -->
         <div class="flex-1 lg:ml-64">
             <!-- Top Header -->
-            <x-header />
+            <x-backend.header />
 
             <!-- Page Content -->
             <main class="p-4 sm:p-6">

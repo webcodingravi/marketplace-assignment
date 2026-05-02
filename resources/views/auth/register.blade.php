@@ -1,6 +1,6 @@
 <div>
     <div class="absolute top-9 left-12">
-        <a href=""
+        <a href="{{ route('home') }}" wire:navigate
             class="block hover:scale-95 transition-all duration-300 inline-flex gap-2 items-center text-indigo-700">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"

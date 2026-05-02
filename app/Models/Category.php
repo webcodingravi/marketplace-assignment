@@ -13,10 +13,10 @@ class Category extends Model
 
     public function subCategory()
     {
-        return $this->hasMany(Category::class);
+        return $this->hasMany(SubCategory::class);
     }
 
-    public function listing()
+    public function listings()
     {
         return $this->hasMany(Listing::class);
     }

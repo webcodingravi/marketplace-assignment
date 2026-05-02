@@ -15,7 +15,6 @@
 
         <div class="flex items-center space-x-2 sm:space-x-3" x-data="{ openDropDown: false }">
 
-
             <img src="{{ Auth::user()->profile_photo_path ? asset('storage/' . Auth::user()->profile_photo_path) : 'https://cdn.vectorstock.com/i/500p/46/76/gray-male-head-placeholder-vector-23804676.jpg' }}"
                 @click="openDropDown=!openDropDown" class="w-10 h-10 rounded-full cursor-pointer" alt="avatar">
 
@@ -67,3 +66,5 @@
         </div>
     </div>
 </header>
+
+

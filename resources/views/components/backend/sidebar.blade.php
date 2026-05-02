@@ -5,7 +5,7 @@
     <div class="flex flex-col h-full relative z-50">
         <!-- Logo -->
         <div class="flex items-center justify-center h-16 border-b border-gray-200 bg-indigo-600">
-            <span class="text-xl font-bold text-white">Marketplace</span>
+            <a href="{{ route('home') }}" wire:navigate class="text-xl font-bold text-white">Marketplace</a>
         </div>
 
         <!-- Close Button (Mobile) -->
