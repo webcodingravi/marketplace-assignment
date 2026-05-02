@@ -1,11 +1,11 @@
 <div>
 
 
-    <section class="bg-[#f2f4f5] py-10">
+    <section class="bg-[#f2f4f5] h-[400px] flex justify-center items-center">
         <div class="absolute top-[10%] left-[50%]">
             <x-alert-message />
         </div>
-        <div class="max-w-7xl mx-auto px-4">
+        <div class="max-w-7xl w-full mx-auto px-4">
 
             {{-- Heading --}}
             <h1 class="text-3xl font-bold text-gray-900 mb-6">

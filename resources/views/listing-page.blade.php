@@ -98,13 +98,17 @@
 
                                         <span
                                             class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-indigo-700">{{ $item->subCategory->name }}</span>
-                                        <span class="text-sm font-semibold text-slate-900">
-                                            ₹{{ number_format($item->price, 2) }}</span>
+
                                     </div>
                                     <div class="space-y-2">
                                         <h3 class="text-lg font-semibold text-slate-900">
                                             {{ $item->name }}</h3>
-                                        <p class="text-sm leading-6 text-slate-600">{!! $item->description !!}</p>
+
+                                        <span class="text-sm font-semibold text-slate-900">
+                                            ₹{{ number_format($item->price, 2) }}</span>
+                                        <p class="text-sm leading-6 text-slate-600">
+                                            {!! Str::limit(strip_tags($item->description), 50) !!}</p>
+                                        </p>
                                     </div>
                                     <div class="flex items-center justify-between text-sm text-slate-500">
                                         <span>{{ $item->city }}</span>

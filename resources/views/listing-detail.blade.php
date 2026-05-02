@@ -40,6 +40,55 @@
                                     class="h-80 w-full object-cover object-center transition duration-300 hover:scale-105 sm:h-[420px]" />
                             </div>
 
+                            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-2">
+                                <div class="rounded-3xl border border-slate-200 bg-white p-5">
+                                    <p class="text-sm uppercase tracking-[0.24em] text-slate-500">City</p>
+                                    <p class="mt-3 text-base font-semibold text-slate-900">{{ $listing->city ?? '—' }}
+                                    </p>
+                                </div>
+                                <div class="rounded-3xl border border-slate-200 bg-white p-5">
+                                    <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Category</p>
+                                    <p class="mt-3 text-base font-semibold text-slate-900">
+                                        {{ $listing->category->name ?? '—' }}</p>
+                                </div>
+                                <div class="rounded-3xl border border-slate-200 bg-white p-5">
+                                    <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Subcategory</p>
+                                    <p class="mt-3 text-base font-semibold text-slate-900">
+                                        {{ $listing->subCategory->name ?? '—' }}</p>
+                                </div>
+                            </div>
+
+                            <section class="grid gap-6 lg:grid-cols-2">
+                                <div
+                                    class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/50">
+                                    <h2 class="text-lg font-semibold text-slate-900">Listing details</h2>
+                                    <div class="mt-5 space-y-4 text-sm text-slate-600">
+                                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                                            <span>Posted</span>
+                                            <span
+                                                class="font-semibold text-slate-900">{{ $listing->created_at->format('M d, Y') }}</span>
+                                        </div>
+                                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                                            <span>Status</span>
+                                            <span
+                                                class="font-semibold text-slate-900">{{ ucfirst($listing->status ?? 'Active') }}</span>
+                                        </div>
+                                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                                            <span>Seller</span>
+                                            <span
+                                                class="font-semibold text-slate-900">{{ optional($listing->user)->name ?? 'Private seller' }}</span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span>Location</span>
+                                            <span
+                                                class="font-semibold text-slate-900">{{ $listing->city ?? '—' }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </section>
+
                             @if ($listing->listingImages->count() > 1)
                                 <div class="grid gap-3 sm:grid-cols-3">
                                     @foreach ($listing->listingImages->take(3) as $image)
@@ -53,7 +102,11 @@
                             @endif
                         </div>
 
+
+
                         <div class="space-y-6">
+
+
                             <div class="flex flex-wrap items-center gap-3 text-sm">
                                 <span
                                     class="rounded-full bg-indigo-100 px-3 py-1 font-semibold text-indigo-700">{{ $listing->category->name ?? 'Category' }}</span>
@@ -72,7 +125,7 @@
                                         Available</div>
                                 </div>
                                 <p class="text-sm leading-6 text-slate-600">
-                                    {{ Str::limit(strip_tags($listing->description), 140) }}</p>
+                                    {!! Str::limit(strip_tags($listing->description), 140) !!}</p>
                             </div>
 
                             <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5">
@@ -80,55 +133,12 @@
                                 <p class="mt-3 text-sm leading-7 text-slate-600">{!! $listing->description ?? '<span class="text-slate-500">No description available for this listing.</span>' !!}</p>
                             </div>
 
-                            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-2">
-                                <div class="rounded-3xl border border-slate-200 bg-white p-5">
-                                    <p class="text-sm uppercase tracking-[0.24em] text-slate-500">City</p>
-                                    <p class="mt-3 text-base font-semibold text-slate-900">{{ $listing->city ?? '—' }}
-                                    </p>
-                                </div>
-                                <div class="rounded-3xl border border-slate-200 bg-white p-5">
-                                    <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Category</p>
-                                    <p class="mt-3 text-base font-semibold text-slate-900">
-                                        {{ $listing->category->name ?? '—' }}</p>
-                                </div>
-                                <div class="rounded-3xl border border-slate-200 bg-white p-5">
-                                    <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Subcategory</p>
-                                    <p class="mt-3 text-base font-semibold text-slate-900">
-                                        {{ $listing->subCategory->name ?? '—' }}</p>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                 </section>
 
-                <section class="grid gap-6 lg:grid-cols-2">
-                    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/50">
-                        <h2 class="text-lg font-semibold text-slate-900">Listing details</h2>
-                        <div class="mt-5 space-y-4 text-sm text-slate-600">
-                            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                                <span>Posted</span>
-                                <span
-                                    class="font-semibold text-slate-900">{{ $listing->created_at->format('M d, Y') }}</span>
-                            </div>
-                            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                                <span>Status</span>
-                                <span
-                                    class="font-semibold text-slate-900">{{ ucfirst($listing->status ?? 'Active') }}</span>
-                            </div>
-                            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                                <span>Seller</span>
-                                <span
-                                    class="font-semibold text-slate-900">{{ optional($listing->user)->name ?? 'Private seller' }}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span>Location</span>
-                                <span class="font-semibold text-slate-900">{{ $listing->city ?? '—' }}</span>
-                            </div>
-                        </div>
-                    </div>
 
-
-                </section>
             </main>
 
 

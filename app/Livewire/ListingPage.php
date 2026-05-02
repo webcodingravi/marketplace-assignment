@@ -59,7 +59,24 @@ class ListingPage extends Component
         $this->categorySlug = $categorySlug;
         $this->subCategorySlug = $subCategorySlug;
 
+        if ($categorySlug) {
+            $category = Category::where('slug', $categorySlug)->first();
+            if ($category) {
+                $this->selectedCategories = [$category->id];
+            }
+        }
+
+        if ($subCategorySlug) {
+            $subCategory = SubCategory::where('slug', $subCategorySlug)->first();
+            if ($subCategory) {
+                $this->selectedSubCategories = [$subCategory->id];
+            }
+        }
+
         $this->city = request()->query('city');
+        if ($this->city) {
+            $this->selectedCities = [$this->city];
+        }
         $this->search = request()->query('search');
 
         $this->categories = Category::where('status', 'active')->get();
@@ -67,39 +84,21 @@ class ListingPage extends Component
         $this->cities = Listing::select('city')
             ->distinct()
             ->pluck('city');
+
     }
 
     public function render()
     {
         $listingProduct = Listing::with(['category', 'subCategory', 'listingImages'])->where('status', 'active')
-            ->when($this->categorySlug, function ($query) {
-                $query->whereHas('category', function ($q) {
-                    $q->where('slug', $this->categorySlug);
-                });
-            })
             ->when(! empty($this->selectedCategories), function ($query) {
-                $query->whereHas('category', function ($q) {
-                    $q->where('id', $this->selectedCategories);
-                });
-            })
-            ->when($this->subCategorySlug, function ($query) {
-                $query->whereHas('subCategory', function ($q) {
-                    $q->where('slug', $this->subCategorySlug);
-                });
+                $query->whereIn('category_id', $this->selectedCategories);
             })
             ->when(! empty($this->selectedSubCategories), function ($query) {
-                $query->whereHas('subCategory', function ($q) {
-                    $q->where('id', $this->selectedSubCategories);
-                });
+                $query->whereIn('sub_category_id', $this->selectedSubCategories);
             })
             ->when(! empty($this->selectedCities), function ($query) {
-                $query->where('name', $this->selectedCities);
-
+                $query->whereIn('city', $this->selectedCities);
             })
-            ->when($this->city, function ($query) {
-                $query->where('city', $this->city);
-            })
-
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('name', 'like', "%{$this->search}%")
